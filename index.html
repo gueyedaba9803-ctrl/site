@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boutique en ligne de tenues traditionnelles africaines pour hommes, femmes et enfants. Livraison dans tout le Sénégal.">
+    <meta name="keywords" content="tenues traditionnelles, vêtements africains, boubou, caftan, dashiki, mode africaine, Sénégal">
+    <title>Heritage - Tenues Traditionnelles Africaines</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">✨ HERITAGE</div>
+            <nav>
+                <a href="#accueil" onclick="showHome()">Accueil</a>
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 Panier <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tenues Traditionnelles Africaines</h1>
+            <p>Découvrez notre collection exclusive</p>
+        </div>
+    </section>
+
+    <section class="categories" id="homeSection">
+        <div class="category-grid">
+            <div class="category-card" onclick="showCategory('hommes')">
+                <div class="category-image category-hommes">
+                    <h2 class="category-title">Hommes</h2>
+                </div>
+                <div class="category-info">
+                    <p>Boubous, Caftans, Dashikis</p>
+                    <button class="category-button">Découvrir</button>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('femmes')">
+                <div class="category-image category-femmes">
+                    <h2 class="category-title">Femmes</h2>
+                </div>
+                <div class="category-info">
+                    <p>Robes, Ensembles, Bazin</p>
+                    <button class="category-button">Découvrir</button>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('enfants')">
+                <div class="category-image category-enfants">
+                    <h2 class="category-title">Enfants 2-16 ans</h2>
+                </div>
+                <div class="category-info">
+                    <p>Tenues adorables</p>
+                    <button class="category-button">Découvrir</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="hommesSection">
+        <button class="back-button" onclick="showHome()">← Retour</button>
+        <div class="section-header"><h2 class="section-title">Collection Hommes</h2></div>
+        <div class="products-grid" id="hommesGrid"></div>
+    </section>
+
+    <section class="products-section" id="femmesSection">
+        <button class="back-button" onclick="showHome()">← Retour</button>
+        <div class="section-header"><h2 class="section-title">Collection Femmes</h2></div>
+        <div class="products-grid" id="femmesGrid"></div>
+    </section>
+
+    <section class="products-section" id="enfantsSection">
+        <button class="back-button" onclick="showHome()">← Retour</button>
+        <div class="section-header"><h2 class="section-title">Collection Enfants</h2></div>
+        <div class="products-grid" id="enfantsGrid"></div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Mon Panier</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total">
+                <div class="total-amount">
+                    <span>Total:</span><span id="totalAmount">0 FCFA</span>
+                </div>
+                <button class="checkout-button" onclick="showCheckout()">Valider</button>
+            </div>
+            <div class="checkout-form" id="checkoutForm">
+                <h3 style="margin-bottom:1.5rem">📍 Livraison</h3>
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone *</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Adresse *</label>
+                    <textarea id="customerAddress" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Région *</label>
+                    <select id="customerLocation" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="Dakar">Dakar</option>
+                        <option value="Thiès">Thiès</option>
+                        <option value="Saint-Louis">Saint-Louis</option>
+                        <option value="Kaolack">Kaolack</option>
+                        <option value="Ziguinchor">Ziguinchor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="customerNotes" rows="2"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="cancel-checkout" onclick="cancelCheckout()">Annuler</button>
+                    <button class="submit-order" onclick="submitOrder()">Confirmer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 Heritage - Tenues Traditionnelles</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
